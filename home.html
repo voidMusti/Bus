@@ -588,7 +588,7 @@ body {
     <p class="balance-label">Account balance</p>
 
     <div class="balance-row">
-      <span class="balance-amount">£0.00</span>
+      <span class="balance-amount" id="balanceAmount">£0.00</span>
 
       <button class="add-funds-button" id="addFundsButton" type="button">
         Add funds
@@ -711,6 +711,50 @@ body {
   </footer>
 
   <script>
+        // Demo account balance: independently generated per device.
+    // A new balance is generated every 48 hours.
+
+    function updateAccountBalance() {
+      const STORAGE_KEY = "mustiBusDemoBalance";
+      const UPDATE_INTERVAL = 48 * 60 * 60 * 1000;
+
+      const MIN_AMOUNT = 750;
+      const MAX_AMOUNT = 3075;
+
+      const now = Date.now();
+
+      let savedBalance = localStorage.getItem(STORAGE_KEY);
+
+      if (savedBalance) {
+        savedBalance = JSON.parse(savedBalance);
+      }
+
+      if (
+        !savedBalance ||
+        typeof savedBalance.amount !== "number" ||
+        typeof savedBalance.generatedAt !== "number" ||
+        now - savedBalance.generatedAt >= UPDATE_INTERVAL
+      ) {
+        const amount =
+          Math.floor(Math.random() * (MAX_AMOUNT - MIN_AMOUNT + 1))
+          + MIN_AMOUNT;
+
+        savedBalance = {
+          amount: amount,
+          generatedAt: now
+        };
+
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(savedBalance)
+        );
+      }
+
+      document.getElementById("balanceAmount").textContent =
+        "£" + (savedBalance.amount / 100).toFixed(2);
+    }
+
+    updateAccountBalance();
     // Demo-only weekly expiry display.
     // This does not renew or activate a real ticket.
 
