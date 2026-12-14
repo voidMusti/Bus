@@ -201,8 +201,9 @@
       border-radius: 0;
     }
 
+    /* Logo */
     .logo-area {
-      padding: 20px 0 0;
+      padding: 20px 0 12px;
       text-align: center;
       background: #492a52;
       margin: 0 14px;
@@ -212,12 +213,26 @@
       width: 76px;
       height: 70px;
       margin: 0 auto;
+      position: relative;
     }
 
     .logo-n svg {
       display: block;
       width: 100%;
       height: 100%;
+    }
+
+    .logo-n span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 52px;
+      font-weight: 700;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: -2px;
+      color: #c9b8d0;
+      line-height: 1;
     }
 
     .activated {
@@ -291,7 +306,6 @@
     <div class="logo-area">
       <div class="logo-n">
         <svg viewBox="0 0 160 145" xmlns="http://www.w3.org/2000/svg">
-
           <path
             d="M48 8 H112
                Q124 8 130 19
@@ -311,19 +325,8 @@
             stroke-linejoin="round"
             stroke-linecap="round"
           />
-
-          <path
-            d="M36 47 H59 V59
-               C67 49 77 44 90 44
-               C113 44 124 59 124 83
-               V111 H101 V85
-               C101 72 96 65 85 65
-               C70 65 59 76 59 91
-               V111 H36 Z"
-            fill="#c9b8d0"
-          />
-
         </svg>
+        <span>n</span>
       </div>
     </div>
 
